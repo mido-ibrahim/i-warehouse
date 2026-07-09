@@ -1,0 +1,6 @@
+[
+  { "id": 1, "image": "image.jpg", "name": "Converter" },
+  { "id": 2, "image": "image2.jpg", "name": "Internal circuit board" },
+  { "id": 3, "image": "image3.jpg", "name": "Arduino Uno R3" },
+  { "id": 4, "image": "image4.jpg", "name": "Channel Relay Module" }
+]
