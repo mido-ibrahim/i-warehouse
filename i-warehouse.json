@@ -1,6 +1,42 @@
 [
-  { "id": 1, "image": "image.jpg", "name": "Converter" },
-  { "id": 2, "image": "image2.jpg", "name": "Internal circuit board" },
-  { "id": 3, "image": "image3.jpg", "name": "Arduino Uno R3" },
-  { "id": 4, "image": "image4.jpg", "name": "Channel Relay Module" }
+  {
+    "id": 1,
+    "image": "image.jpg",
+    "name": "Converter",
+    "tags": ["power", "dc-ac"],
+    "quantity": 5,
+    "price": 49.5,
+    "createdAt": "2026-07-10",
+    "description": "محول كهربائي لتحويل التيار من DC إلى AC."
+  },
+  {
+    "id": 2,
+    "image": "image2.jpg",
+    "name": "Internal circuit board",
+    "tags": ["board", "electronics"],
+    "quantity": 3,
+    "price": 80,
+    "createdAt": "2026-07-10",
+    "description": "لوحة داخلية تُستخدم في التحكم الإلكتروني وتوزيع الإشارات."
+  },
+  {
+    "id": 3,
+    "image": "image3.jpg",
+    "name": "Arduino Uno R3",
+    "tags": ["microcontroller", "arduino"],
+    "quantity": 10,
+    "price": 15,
+    "createdAt": "2026-07-10",
+    "description": "لوحة متحكم دقيق شهيرة تُستخدم في المشاريع الإلكترونية والـ Automation."
+  },
+  {
+    "id": 4,
+    "image": "image4.jpg",
+    "name": "Channel Relay Module",
+    "tags": ["relay", "module"],
+    "quantity": 7,
+    "price": 8,
+    "createdAt": "2026-07-10",
+    "description": "وحدة ريلاي للتحكم في الأحمال العالية باستخدام إشارات منخفضة."
+  }
 ]
