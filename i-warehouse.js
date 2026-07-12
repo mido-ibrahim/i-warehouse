@@ -1,57 +1,58 @@
 fetch('i-warehouse.json')
   .then(res => res.json())
   .then(data => {
-    const THUMBS = document.getElementById('thumbs');
-    const VIEWER = document.getElementById('viewer');
-    const INVENTORY_VALUE = document.getElementById('inventoryValue');
+    const thumbsEl = document.getElementById('thumbs');
+    const viewerEl = document.getElementById('viewer');
+    const inventoryValueEl = document.getElementById('inventoryValue');
 
-    let thumbsHTML = '';
+    let thumbsHtml = '';
     for (let i = 0; i < data.length; i++) {
-      const item = data[i];
-      thumbsHTML += `
-        <a href="#device-${item.id}" class="left-image">
-          <img src="${item.image}" alt="device ${item.id}">
-          <h2>${item.name}</h2>
+      const itemData = data[i];
+      thumbsHtml += `
+        <a href="#device-${itemData.id}" class="left-image">
+          <img src="${itemData.image}" alt="device ${itemData.id}">
+          <h2>${itemData.name}</h2>
         </a>
       `;
     }
-    THUMBS.innerHTML = thumbsHTML;
+    thumbsEl.innerHTML = thumbsHtml;
 
-    let viewerHTML = '';
-    let total = 0;
+    let viewerHtml = '';
+    let totalValue = 0;
 
     for (let i = 0; i < data.length; i++) {
-      const item = data[i];
-      const value = Number(item.price) * Number(item.quantity);
-      total += value;
-      const tags = item.tags.join(', ');
-      const createdAt = new Date(item.createdAt).toLocaleDateString();
+      const itemData = data[i];
+      const itemValue = Number(itemData.price) * Number(itemData.quantity);
+      totalValue += itemValue;
 
-      viewerHTML += `
-        <div id="device-${item.id}" class="device1-info ${i === 0 ? 'default-show' : ''}">
+      const itemTags = itemData.tags.join(', ');
+      const createdAtText = new Date(itemData.createdAt).toLocaleDateString();
+
+      viewerHtml += `
+        <div id="device-${itemData.id}" class="device1-info">
           <div class="device-top">
-            <img src="${item.image}" alt="device ${item.id}">
+            <img src="${itemData.image}" alt="device ${itemData.id}">
 
             <div class="device-fields">
-              <h2>${item.name}</h2>
-              <p><strong>ID:</strong> ${item.id}</p>
-              <p><strong>Tags:</strong> ${tags}</p>
-              <p><strong>Quantity:</strong> ${item.quantity}</p>
-              <p><strong>Price:</strong> $${Number(item.price).toFixed(2)}</p>
-              <p><strong>Created At:</strong> ${createdAt}</p>
+              <h2>${itemData.name}</h2>
+              <p><strong>ID:</strong> ${itemData.id}</p>
+              <p><strong>Tags:</strong> ${itemTags}</p>
+              <p><strong>Quantity:</strong> ${itemData.quantity}</p>
+              <p><strong>Price:</strong> $${Number(itemData.price).toFixed(2)}</p>
+              <p><strong>Created At:</strong> ${createdAtText}</p>
             </div>
           </div>
 
-          <div class="device-description" dir="rtl">
+          <div class="device-description">
             <h3>الوصف</h3>
-            <p>${item.description || 'لا يوجد وصف متاح.'}</p>
+            <p>${itemData.description || 'لا يوجد وصف متاح.'}</p>
           </div>
         </div>
       `;
     }
 
-    VIEWER.innerHTML = viewerHTML;
-    INVENTORY_VALUE.textContent = `Total inventory value: $${total.toFixed(2)}`;
+    viewerEl.innerHTML = viewerHtml;
+    inventoryValueEl.textContent = `Total inventory value: $${totalValue.toFixed(2)}`;
   })
   .catch(err => {
     console.error(err);

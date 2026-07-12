@@ -114,10 +114,6 @@ html, body {
   display: block;
 }
 
-.device1-info.default-show {
-  display: block;
-}
-
 .device-top {
   display: flex;
   align-items: flex-start;
