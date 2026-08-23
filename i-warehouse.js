@@ -1,3 +1,4 @@
+/* test comment */
 fetch('i-warehouse.json')
   .then(res => res.json())
   .then(data => {
