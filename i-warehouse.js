@@ -59,3 +59,5 @@ fetch('i-warehouse.json')
     console.error(err);
     document.getElementById('thumbs').innerHTML = '<p>Error loading data.</p>';
   });
+// Test bot review
+console.log("Testing openreview bot");
