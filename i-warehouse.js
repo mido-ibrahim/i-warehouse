@@ -57,5 +57,8 @@ fetch('i-warehouse.json')
   })
   .catch(err => {
     console.error(err);
-    document.getElementById('thumbs').innerHTML = '<p>Error loading data.</p>';
+    d
+      ocument.getElementById('thumbs').innerHTML = '<p>Error loading data.</p>';
   });
+git add .
+git commit -m "إضافة تعديل تجريبي"
