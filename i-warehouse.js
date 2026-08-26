@@ -59,3 +59,11 @@ fetch('i-warehouse.json')
     console.error(err);
     document.getElementById('thumbs').innerHTML = '<p>Error loading data.</p>';
   });
+function calculateTotal(items) {
+  console.log("Calculating total for items...", items);
+  let total = 0;
+  for (let i = 0; i < items.length; i++) {
+    total += items[i].price;
+  }
+  return total;
+}
